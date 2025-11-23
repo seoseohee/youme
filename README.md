@@ -2,33 +2,6 @@
 <p align="center">
 <img width="435" height="313" alt="image" src="https://github.com/user-attachments/assets/ef66b20d-6222-4272-92ca-66590ff12d2d" />
 </p>
-
-## 팀 구성
-
-<table>
-  <tr>
-    <th width="25%" style="text-align:center;">이효림</th>
-    <th width="25%" style="text-align:center;">안서희</th>
-    <th width="25%" style="text-align:center;">유현서</th>
-    <th width="25%" style="text-align:center;">임수연</th>
-  </tr>
-  <tr>
-    <td style="text-align:center;">팀장</td>
-    <td style="text-align:center;">팀원</td>
-    <td style="text-align:center;">팀원</td>
-    <td style="text-align:center;">팀원</td>
-  </tr>
-  <tr>
-    <td style="text-align:center;">벡터 생성 및 시각화, AWS Lambda/Bedrock 연동, SlackBot 연동 </td>
-    <td style="text-align:center;">아이디어 제안, 시장 조사, 기획 구체화, pt 자료 제작</td>
-    <td style="text-align:center;">FlavorGraph 연동, 벡터 생성, 추천 알고리즘, 데이터 크롤링</td>
-    <td style="text-align:center;">Streamlit UI, 설문 로직, 벡터 시각화</td>
-  </tr>
-</table>
-
-
-
-
 ---
 
 ## 목차

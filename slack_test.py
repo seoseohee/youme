@@ -1,11 +1,15 @@
 import json
+import os
 import requests
 
-# ⚠️ 자신의 Slack Incoming Webhook URL로 교체
-SLACK_WEBHOOK_URL = "https://hooks.slack.com/services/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"
+# 환경변수 SLACK_WEBHOOK_URL에 자신의 Slack Incoming Webhook 주소를 넣고 실행
+SLACK_WEBHOOK_URL = os.getenv("SLACK_WEBHOOK_URL", "")
 
 def send_slack_message(text):
     """Slack으로 메시지 보내기"""
+    if not SLACK_WEBHOOK_URL:
+        print("⚠️ SLACK_WEBHOOK_URL 환경변수가 없습니다.")
+        return
     payload = {
         "text": text,
         "username": "맛송이 봇 🤖",

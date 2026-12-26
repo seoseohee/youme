@@ -3,9 +3,12 @@ import requests
 import json
 import os
 
-SLACK_WEBHOOK_URL = os.getenv("SLACK_WEBHOOK_URL", "https://hooks.slack.com/services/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")
+# 웹훅 주소는 비밀번호와 같으므로 코드에 적지 않고 환경변수로 받는다
+SLACK_WEBHOOK_URL = os.getenv("SLACK_WEBHOOK_URL", "")
 
 def send_slack_message(text):
+    if not SLACK_WEBHOOK_URL:
+        return  # 웹훅을 설정하지 않았으면 알림 없이 넘어간다
     payload = {
         "text": text,
         "username": "맛송이 봇 🤖",

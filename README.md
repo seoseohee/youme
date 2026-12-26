@@ -6,7 +6,7 @@
 
 **Tell it which ramen you like. It finds your next one.**
 
-A one-minute survey turns your taste into numbers, and YOUME finds the products whose ingredients taste closest to you.
+A one-minute survey turns your taste into numbers, and YOUME finds the ramen whose ingredients taste closest to you.
 
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![FlavorGraph](https://img.shields.io/badge/FlavorGraph-300--D_taste_vectors-FE9600)
@@ -27,7 +27,7 @@ A one-minute survey turns your taste into numbers, and YOUME finds the products 
 
 Most shops recommend what other people bought. YOUME starts from **what the food is made of**.
 
-It reads the ingredient label, turns every ingredient into a taste vector, and compares that with yours. So two people looking at the same 351 products get different lists:
+It reads the ingredient label, turns every ingredient into a taste vector, and compares that with yours. So two people looking at the same 153 ramen get different lists:
 
 <img src="assets/two_tastes.png" width="900" alt="A person who likes hot food gets Garlic Yeul Ramen, Buldak and Shin Ramyun. A person who likes sweet and sour gets two bibim noodles and jjolmyeon">
 
@@ -95,13 +95,12 @@ The first start downloads two language models, so it takes a while.
 └── data/                     # FlavorGraph, products and a sample user
 ```
 
-The product list has 166 ramen from Market Kurly and 185 ready meals from Amazon.
+The app recommends from 153 ramen sold on Market Kurly. `data/` also keeps 185 ready meals from Amazon, which the app does not use.
 
 ## Good to Know
 
 - **Scores are close together.** In our runs the top products sat between 0.88 and 0.93, so read the order as a hint. A mild eater can still be shown a very hot ramen.
 - **Challenge mode is a demo.** It shows five products prepared in advance, the same for everyone.
-- **Two survey items don't count yet.** *Buldak (Original)* and *Neoguri (Spicy)* have different names in the product list, so rating them does not change your vector.
 - **One user at a time.** Everyone is saved as `user_1`.
 - **How the pictures were made.** The app's own code ran without API keys. A fixed word list stood in for the LLM and a simple rule for the chat, so real results can differ a little.
 

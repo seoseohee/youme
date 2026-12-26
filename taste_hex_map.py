@@ -7,13 +7,14 @@ import matplotlib.font_manager as fm
 from typing import Dict, Tuple, List
 
 DEFAULT_SCORE = 3.0
+# 설문 화면(piperine, garlic, saltiness)과 저장된 파일(pepper, garlic_onion, overall_saltiness)의 이름이 달라 둘 다 받는다
 TASTE_AXES: List[Tuple[str, Tuple[str, ...]]] = [
-    ("🌶️ 매운맛", ("capsaicin", "pepper", "garlic_onion")),
-    ("🍋 신맛", ("sourness")),
+    ("🌶️ 매운맛", ("capsaicin", "pepper", "piperine", "garlic_onion", "garlic")),
+    ("🍋 신맛", ("sourness",)),
     ("🍭 단맛", ("sugar", "sweetener")),
-    ("🧂 짠맛", ("overall_saltiness")),
+    ("🧂 짠맛", ("overall_saltiness", "saltiness")),
     ("🧈 고소함", ("nuttiness", "richness")),
-    ("☕ 쓴맛", ("bitterness")),
+    ("☕ 쓴맛", ("bitterness",)),
 ]
 
 def load_korean_font():
@@ -67,7 +68,9 @@ def plot_user_taste_hexagon(pref_source: Dict,
     ax.set_yticks(range(1, 6))
     ax.set_yticklabels([str(v) for v in range(1, 6)], fontproperties=font_prop, fontsize=10)
     ax.set_xticks(angles[:-1])
-    ax.set_xticklabels(labels, fontproperties=bold_font_prop, fontsize=12)
+    # 나눔고딕에는 이모지가 없어 네모로 나오므로 그래프에는 글자만 쓴다
+    ax.set_xticklabels([label.split(" ", 1)[-1] for label in labels], fontproperties=bold_font_prop, fontsize=14)
+    ax.tick_params(axis="x", pad=12)
 
     for angle, score in zip(angles[:-1], scores):
         ax.text(angle, score + 0.25, f"{score:.1f}",

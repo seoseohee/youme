@@ -4,8 +4,8 @@ from utils.llm_utils import (
     solar_translate_kor_to_eng,
     solar_match_candidate,
 )
+from utils.product_names import is_same_product
 from utils.user_vector_utils import (
-    clean_name,
     get_top_candidates,
     combine_user_vector,
 )
@@ -35,7 +35,7 @@ def generate_user_vector_from_resources(
     user_vecs = []
     for name, rating in survey_data["product_ratings"].items():
         for pname, pvec in product_name_to_vec.items():
-            if clean_name(name) in clean_name(pname):
+            if is_same_product(name, pname):
                 weight = (rating["spicy"] + rating["salty"]) / 10.0
                 user_vecs.append(pvec * weight)
     base_vector = np.mean(user_vecs, axis=0) if user_vecs else None

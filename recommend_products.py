@@ -5,7 +5,7 @@ import os
 
 # 기본 경로 설정
 USER_DIR = "data/user"
-PRODUCT_VECTOR_PATH = "data/products_vector.json"
+PRODUCT_VECTOR_PATH = "data/products_vector_ramen.json"
 NEW_PRODUCT_VECTOR = "data/explore_products.json"
 
 def get_active_product_vector_path(use_new: bool = False) -> str:
@@ -91,7 +91,11 @@ def recommend_products(top_k=5, use_new: bool = False, product_vector_path: str 
     user_vec, products = load_vectors(product_vector_path=product_vector_path)
 
     similarities = []
+    seen = set()  # 같은 상품이 목록에 여러 번 들어 있어도 한 번만 추천한다
     for product in products:
+        if product.get("name") in seen:
+            continue
+        seen.add(product.get("name"))
         try:
             product_vec = np.array(product["product_vector"]).reshape(1, -1)
             sim = cosine_similarity(user_vec, product_vec)[0][0]

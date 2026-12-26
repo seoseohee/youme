@@ -4,8 +4,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 from sklearn.decomposition import PCA
-import re
 import streamlit as st
+from utils.product_names import is_same_product
 
 
 # 폰트 설정
@@ -31,11 +31,6 @@ def load_json(path):
         return json.load(f)
 
 
-# 상품명 정리 함수
-def clean_name(name: str) -> str:
-    return re.sub(r"[\[\]\(\)\{\}\s]", "", name).lower()
-
-
 # PCA 시각화
 def plot_user_taste_map(user_data, products, survey, font_prop, bold_font_prop, output_path):
     user_vector = np.array(user_data["user_taste_vector"])
@@ -54,8 +49,6 @@ def plot_user_taste_map(user_data, products, survey, font_prop, bold_font_prop, 
 
     product_matrix = np.array(product_vectors)
     print(f"유효한 상품 {len(product_names)}개 벡터 로드 완료")
-
-    rated_cleaned_names = {clean_name(name) for name in survey["product_ratings"].keys()}
 
     # PCA 차원 축소
     print(f"--- PCA 차원 축소 시작 ({target_dim}D → 2D) ---")
@@ -79,7 +72,7 @@ def plot_user_taste_map(user_data, products, survey, font_prop, bold_font_prop, 
     # 사용자가 평가한 상품
     rated_indices = []
     for i, name in enumerate(product_names):
-        if any(r in clean_name(name) for r in rated_cleaned_names):
+        if any(is_same_product(r, name) for r in survey["product_ratings"]):
             rated_indices.append(i)
 
     if rated_indices:
@@ -119,7 +112,7 @@ if __name__ == "__main__":
     output_dir = os.path.join(base_dir, "./data")
 
     USER_VECTOR_PATH = os.path.join(data_dir, "./user/user_1_taste_vector.json")
-    PRODUCTS_VECTOR_PATH = os.path.join(data_dir, "products_vector.json")
+    PRODUCTS_VECTOR_PATH = os.path.join(data_dir, "products_vector_ramen.json")
     USER_SURVEY_PATH = os.path.join(data_dir, "./user/user_1_survey.json")
     MAP_OUTPUT_PATH = os.path.join(output_dir, "./user/user_taste_map.png")
 

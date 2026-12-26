@@ -4,7 +4,7 @@ from transformers import pipeline
 import streamlit as st
 
 BASE_USER_PATH = "data/user/"
-PRODUCT_VECTOR_PATH = "data/products_vector.json"
+PRODUCT_VECTOR_PATH = "data/products_vector_ramen.json"
 
 def load_user_vector(user_id):
     path = f"{BASE_USER_PATH}{user_id}_taste_vector.json"

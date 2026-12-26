@@ -16,7 +16,7 @@ from user_vector_generator import generate_user_vector_from_resources
 # ==============================
 if "init_done" not in st.session_state:
     with st.spinner("모델 및 데이터 초기 로드 중... 잠시만 기다려주세요."):
-        PRODUCTS_PATH = os.path.join(BASE_DIR, "data", "products_vector.json")
+        PRODUCTS_PATH = os.path.join(BASE_DIR, "data", "products_vector_ramen.json")
         NODE_PATH = os.path.join(BASE_DIR, "data", "nodes_191120.csv")
         EMBED_PATH = os.path.join(BASE_DIR, "data", "FlavorGraph Node Embedding.pickle")
         CONFIG_PATH = os.path.join(BASE_DIR, "api_keys.json")

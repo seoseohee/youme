@@ -1,4 +1,7 @@
 # Matsongi — 유미 (YOUME)
+
+> [English README](README.md)
+
 <p align="center">
 <img width="435" height="313" alt="image" src="https://github.com/user-attachments/assets/ef66b20d-6222-4272-92ca-66590ff12d2d" />
 </p>
@@ -82,7 +85,7 @@ pip install -r requirements.txt
 streamlit run streamlit/app.py
 ```
 
-> 로컬에서 실행 시 `.env` 또는 환경변수로 개인정보 설정정
+> 실행 전에 `api_keys.json`에 `SOLAR_API_KEY`와 `SOLAR_ENDPOINT`를 적어 둡니다. Slack 알림을 쓰려면 환경변수 `SLACK_WEBHOOK_URL`에 웹훅 주소를 넣습니다. 키와 웹훅 주소는 저장소에 올리지 않습니다.
 
 ---
 
